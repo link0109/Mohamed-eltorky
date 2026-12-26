@@ -27,18 +27,22 @@
             display: flex; flex-direction: column; align-items: center;
         }
 
+        .profile-wrap {
+            width: 130px; height: 130px; border-radius: 50%;
+            border: 2px solid var(--gold); margin-bottom: 20px;
+            overflow: hidden; cursor: pointer; flex-shrink: 0;
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.25);
+            transition: 0.3s;
+        }
+        .profile-wrap:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 28px rgba(212, 175, 55, 0.5);
+        }
         .profile {
-    width: 130px; height: 130px; border-radius: 50%; object-fit: cover;
-    border: 2px solid var(--gold); margin-bottom: 20px;
-    object-position: center 22%; cursor: pointer; transition: 0.3s;
-    box-shadow: 0 0 20px rgba(212, 175, 55, 0.25);
-    transform: scale(2.8);
-    transform-origin: center 24%;
-}
-.profile:hover {
-    transform: scale(2.95);
-    box-shadow: 0 0 28px rgba(212, 175, 55, 0.5);
-}
+            width: 100%; height: 100%; object-fit: cover;
+            object-position: center 22%; display: block;
+            transform: scale(2.8); transform-origin: center 20%;
+        }
 
         .brand-container { text-align: center; margin-bottom: 30px; }
         .brand-name { font-family: 'Cinzel', serif; color: #fff; font-size: 32px; letter-spacing: 4px; text-transform: uppercase; margin: 0; }
@@ -90,7 +94,6 @@
         }
         .modal-content { background: #1a1a1a; padding: 25px; border-radius: 20px; border: 1px solid var(--gold); width: 85%; max-width: 380px; text-align: right; color: white; }
 
-        /* نافذة عرض الصورة الكبيرة */
         .lightbox-box {
             position: relative; max-width: 92vw; max-height: 88vh;
             display: flex; flex-direction: column; align-items: center; gap: 14px;
@@ -122,7 +125,9 @@
 <body>
 
 <div class="overlay">
-    <img src="profile.jpg" class="profile" alt="EL TORKY" title="اضغط لعرض الصورة" onclick="openImageModal(this.src)">
+    <div class="profile-wrap" title="اضغط لعرض الصورة" onclick="openImageModal('profile.jpg')">
+        <img src="profile.jpg" class="profile" alt="EL TORKY">
+    </div>
     <div class="brand-container">
         <h1 class="brand-name">EL TORKY</h1>
         <div class="brand-sub">Professional Photographer</div>
@@ -239,7 +244,6 @@
     </div>
 </div>
 
-<!-- مودال عرض الصورة -->
 <div id="image-modal" class="modal" onclick="handleBackdropClose(event, 'image-modal')">
     <div class="lightbox-box">
         <button class="lightbox-close" onclick="closeAll()" aria-label="إغلاق">&times;</button>
