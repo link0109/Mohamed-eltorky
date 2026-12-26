@@ -30,8 +30,10 @@
         .profile { 
             width: 120px; height: 120px; border-radius: 50%; object-fit: cover; 
             border: 2px solid var(--gold); margin-bottom: 20px;
-            object-position: center 10%;
+            object-position: center 10%; cursor: pointer; transition: 0.3s;
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.25);
         }
+        .profile:hover { transform: scale(1.05); box-shadow: 0 0 28px rgba(212, 175, 55, 0.5); }
 
         .brand-container { text-align: center; margin-bottom: 30px; }
         .brand-name { font-family: 'Cinzel', serif; color: #fff; font-size: 32px; letter-spacing: 4px; text-transform: uppercase; margin: 0; }
@@ -82,6 +84,24 @@
             background: rgba(0,0,0,0.95); z-index: 9999; justify-content: center; align-items: center;
         }
         .modal-content { background: #1a1a1a; padding: 25px; border-radius: 20px; border: 1px solid var(--gold); width: 85%; max-width: 380px; text-align: right; color: white; }
+
+        /* نافذة عرض الصورة الكبيرة */
+        .lightbox-box {
+            position: relative; max-width: 92vw; max-height: 88vh;
+            display: flex; flex-direction: column; align-items: center; gap: 14px;
+        }
+        .lightbox-img {
+            max-width: 92vw; max-height: 78vh; width: auto; height: auto;
+            border-radius: 18px; border: 2px solid var(--gold);
+            box-shadow: 0 12px 40px rgba(0,0,0,0.8); object-fit: contain;
+        }
+        .lightbox-close {
+            position: absolute; top: -14px; left: -14px;
+            width: 38px; height: 38px; border-radius: 50%;
+            background: var(--gold); color: #000; border: none;
+            font-size: 20px; font-weight: bold; cursor: pointer;
+            display: flex; align-items: center; justify-content: center;
+        }
         
         select, input { width: 100%; padding: 12px; margin-top: 10px; border-radius: 8px; background: #000; color: white; border: 1px solid #333; box-sizing: border-box; font-family: 'Cairo'; outline: none;}
         .confirm-btn { background: var(--gold); color: #000; border: none; padding: 12px; width: 100%; border-radius: 10px; font-weight: bold; margin-top: 20px; cursor: pointer; font-family: 'Cairo'; }
@@ -97,7 +117,7 @@
 <body>
 
 <div class="overlay">
-    <img src="profile.jpg" class="profile" alt="EL TORKY">
+    <img src="profile.jpg" class="profile" alt="EL TORKY" title="اضغط لعرض الصورة" onclick="openImageModal(this.src)">
     <div class="brand-container">
         <h1 class="brand-name">EL TORKY</h1>
         <div class="brand-sub">Professional Photographer</div>
@@ -214,7 +234,15 @@
     </div>
 </div>
 
-<div id="booking-modal" class="modal"><div class="modal-content">
+<!-- مودال عرض الصورة -->
+<div id="image-modal" class="modal" onclick="handleBackdropClose(event, 'image-modal')">
+    <div class="lightbox-box">
+        <button class="lightbox-close" onclick="closeAll()" aria-label="إغلاق">&times;</button>
+        <img id="lightbox-img" src="" class="lightbox-img" alt="EL TORKY">
+    </div>
+</div>
+
+<div id="booking-modal" class="modal" onclick="handleBackdropClose(event, 'booking-modal')"><div class="modal-content">
     <h3 style="text-align:center; color:var(--gold);">تفاصيل الحجز يا فندم</h3>
     <input type="text" id="cust-name" placeholder="الاسم بالكامل">
     <select id="cust-type"><option value="سيشن">سيشن</option><option value="فرح كامل">فرح كامل</option><option value="خطوبة">خطوبة</option></select>
@@ -223,14 +251,14 @@
     <p onclick="closeAll()" style="text-align:center; cursor:pointer; color:#888;">إغلاق</p>
 </div></div>
 
-<div id="call-modal" class="modal"><div class="modal-content" style="text-align:center;">
+<div id="call-modal" class="modal" onclick="handleBackdropClose(event, 'call-modal')"><div class="modal-content" style="text-align:center;">
     <h3 style="color:var(--gold);">اتصل بنا</h3>
     <a href="tel:01024486602" class="pay-option-btn vf-style">01024486602</a>
     <a href="tel:01206999546" class="pay-option-btn orange-style">01206999546</a>
     <p onclick="closeAll()" style="cursor:pointer; color:#888;">إغلاق</p>
 </div></div>
 
-<div id="payment-selection-modal" class="modal"><div class="modal-content">
+<div id="payment-selection-modal" class="modal" onclick="handleBackdropClose(event, 'payment-selection-modal')"><div class="modal-content">
     <h3 style="text-align:center; color:var(--gold);">وسيلة التحويل</h3>
     <button class="pay-option-btn vf-style" onclick="openOne('vfcash-modal')">فودافون كاش</button>
     <button class="pay-option-btn orange-style" onclick="openOne('orange-cash-modal')">أورنج كاش</button>
@@ -238,14 +266,14 @@
     <p onclick="closeAll()" style="text-align:center; cursor:pointer; color:#888;">إغلاق</p>
 </div></div>
 
-<div id="vfcash-modal" class="modal"><div class="modal-content">
+<div id="vfcash-modal" class="modal" onclick="handleBackdropClose(event, 'vfcash-modal')"><div class="modal-content">
     <h3 style="color:#e60000; text-align:center;">فودافون كاش</h3>
     <input type="number" id="v-val" placeholder="المبلغ">
     <button class="confirm-btn" style="background:#e60000; color:white;" onclick="callVF()">تحويل الآن</button>
     <p onclick="closeAll()" style="text-align:center; cursor:pointer;">إغلاق</p>
 </div></div>
 
-<div id="orange-cash-modal" class="modal"><div class="modal-content">
+<div id="orange-cash-modal" class="modal" onclick="handleBackdropClose(event, 'orange-cash-modal')"><div class="modal-content">
     <h3 style="color:#ff6600; text-align:center;">أورنج كاش</h3>
     <input type="number" id="o-val" placeholder="المبلغ">
     <button class="confirm-btn" style="background:#ff6600; color:white;" onclick="callOr()">تحويل الآن</button>
@@ -258,6 +286,19 @@ function showMain() { document.getElementById('packages-view').style.display='no
 function openModal(id) { document.getElementById(id).style.display = 'flex'; }
 function openOne(id) { closeAll(); document.getElementById(id).style.display = 'flex'; }
 function closeAll() { document.querySelectorAll('.modal').forEach(m => m.style.display = 'none'); }
+
+function openImageModal(src) {
+    document.getElementById('lightbox-img').src = src;
+    openModal('image-modal');
+}
+
+function handleBackdropClose(event, id) {
+    if (event.target.id === id) closeAll();
+}
+
+document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') closeAll();
+});
 
 function bookPkg(n, p) { window.open(`https://wa.me/201024486602?text=${encodeURIComponent('محتاج تفاصيل بكدج '+n+' اللي بسعر '+p)}`); }
 function sendHajz() {
