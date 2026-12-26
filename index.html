@@ -27,13 +27,18 @@
             display: flex; flex-direction: column; align-items: center;
         }
 
-        .profile { 
-            width: 120px; height: 120px; border-radius: 50%; object-fit: cover; 
-            border: 2px solid var(--gold); margin-bottom: 20px;
-            object-position: center 10%; cursor: pointer; transition: 0.3s;
-            box-shadow: 0 0 20px rgba(212, 175, 55, 0.25);
-        }
-        .profile:hover { transform: scale(1.05); box-shadow: 0 0 28px rgba(212, 175, 55, 0.5); }
+        .profile {
+    width: 130px; height: 130px; border-radius: 50%; object-fit: cover;
+    border: 2px solid var(--gold); margin-bottom: 20px;
+    object-position: center 22%; cursor: pointer; transition: 0.3s;
+    box-shadow: 0 0 20px rgba(212, 175, 55, 0.25);
+    transform: scale(2.8);
+    transform-origin: center 24%;
+}
+.profile:hover {
+    transform: scale(2.95);
+    box-shadow: 0 0 28px rgba(212, 175, 55, 0.5);
+}
 
         .brand-container { text-align: center; margin-bottom: 30px; }
         .brand-name { font-family: 'Cinzel', serif; color: #fff; font-size: 32px; letter-spacing: 4px; text-transform: uppercase; margin: 0; }
